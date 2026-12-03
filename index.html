@@ -47,6 +47,10 @@ main{padding:56px 0 24px}
 .topics .zh{font-weight:400;font-size:.85rem;opacity:.75}
 .topics .soon{color:var(--muted);background:transparent;border-style:dashed}
 
+.games{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.games h3{margin:0 0 10px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.topics .ic{margin-right:6px}
+
 footer{padding:32px 0 56px;color:var(--muted);font-size:.9rem;border-top:4px solid var(--ink)}
 
 @media (max-width:760px){
@@ -85,6 +89,7 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:.9rem;border-top:4px sol
 const LEVELS = [
   { id:'a1', code:'A1', name:'Anfänger', zh:'入门', bg:'#d7e6f8', fg:'#12203a', h:110,
     desc:'自我介绍、数字与时间、日常问候，掌握最基础的句型。',
+    games:[{ t:'Artikel-Rennen', zh:'冠词抢答 der/die/das', icon:'🎯', url:'artikel-spiel.html' }],
     topics:[
       { t:'Artikel & Nomen', zh:'冠词与名词', url:'' },
       { t:'Präsens', zh:'一般现在时', url:'' },
@@ -139,12 +144,15 @@ document.getElementById('levels').innerHTML = LEVELS.map(l => `
       <p class="name">${l.name} · ${l.zh}</p>
       <p class="desc">${l.desc}</p>
     </div>
+    <div>
     <ul class="topics">
       ${l.topics.map(x => x.url
         ? `<li><a href="${x.url}"><span>${x.t}</span><span class="zh">${x.zh}</span></a></li>`
         : `<li><span class="soon"><span>${x.t}</span><span class="zh">bald</span></span></li>`
       ).join('')}
     </ul>
+    ${l.games ? `<div class="games"><h3>🎮 Spiele &amp; Pause</h3><ul class="topics">${l.games.map(x => `<li><a href="${x.url}"><span><span class="ic">${x.icon}</span>${x.t}</span><span class="zh">${x.zh}</span></a></li>`).join('')}</ul></div>` : ''}
+    </div>
   </section>`).join('');
 </script>
 </body>

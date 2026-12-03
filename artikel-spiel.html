@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Artikel-Rennen · Der/Die/Das</title>
+<style>
+:root{--bg:#f4f1ea;--bg2:#e9e4d8;--card:#fffdf9;--tx:#22211e;--mut:#7a776d;--bd:#e3ded1;--der:#3f6fd8;--die:#d9534f;--das:#2e9b6a;--sc:#c2790a;--sh:0 1px 2px rgba(40,30,10,.06),0 8px 22px rgba(40,30,10,.08);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171715;--bg2:#20201c;--card:#262623;--tx:#f1efe8;--mut:#a3a096;--bd:#3a3932;--der:#7ea3f5;--die:#f08a86;--das:#5cc99a;--sc:#f5b73d;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#171715;--bg2:#20201c;--card:#262623;--tx:#f1efe8;--mut:#a3a096;--bd:#3a3932;--der:#7ea3f5;--die:#f08a86;--das:#5cc99a;--sc:#f5b73d;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+body{min-height:100vh;background:linear-gradient(var(--bg),var(--bg2)) fixed}
+.serif{font-family:Georgia,"Iowan Old Style","Palatino Linotype","Songti SC",serif}
+.wrap{max-width:460px;margin:0 auto;padding:18px 16px 28px}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+h1{font-family:Georgia,"Iowan Old Style",serif;font-size:26px;margin:0;letter-spacing:.2px}
+.sub{color:var(--mut);font-size:13px;margin:3px 0 16px}
+.snd{background:none;border:1px solid var(--bd);color:var(--mut);border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:15px;padding:0}
+.snd.off{opacity:.5;text-decoration:line-through}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px;box-shadow:var(--sh);animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chips{display:flex;gap:8px;margin:2px 0 14px}
+.chip{font-family:Georgia,serif;font-weight:700;font-size:17px;padding:5px 14px;border-radius:99px;border:1.5px solid var(--c);color:var(--c)}
+.mut{color:var(--mut);font-size:13.5px;line-height:1.65}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sc),var(--das));border-radius:9px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.main{width:100%;margin-top:16px;border:0;border-radius:14px;padding:15px;font:inherit;font-size:17px;font-weight:600;background:var(--tx);color:var(--bg);cursor:pointer;transition:transform .12s,opacity .2s}
+.main:hover{opacity:.9}.main:active{transform:scale(.98)}
+.hide{display:none!important}
+.hud{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.hearts{display:flex;gap:4px}
+.hrt{width:22px;height:22px;fill:var(--die);transition:all .3s}
+.hrt.lost{fill:var(--bd);transform:scale(.8)}
+.score{display:flex;align-items:baseline;gap:8px}
+.score b{font-family:Georgia,serif;font-size:24px;color:var(--sc);min-width:2ch;text-align:right}
+.score b.bump{animation:pop .3s}
+.cmb{font-size:12px;font-weight:700;color:var(--bg);background:var(--sc);border-radius:99px;padding:2px 9px;animation:pop .3s}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.segs{display:flex;gap:3px;margin-bottom:10px}
+.segs i{flex:1;height:5px;border-radius:3px;background:var(--bd);transition:background .25s}
+.segs i.now{background:var(--mut);opacity:.6}.segs i.ok{background:var(--das)}.segs i.bad{background:var(--die)}
+.area{position:relative;height:350px;overflow:hidden;background:var(--card);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh)}
+.area::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 69px,var(--bd) 69px 70px);opacity:.45}
+#dz{position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(to top,var(--die),transparent);opacity:0;pointer-events:none}
+#w{position:absolute;top:0;left:50%;transform:translate(-50%,0);will-change:transform}
+#wi{font-size:27px;font-weight:700;white-space:nowrap;text-align:center;padding:9px 20px;border-radius:14px;background:var(--card);border:1.5px solid var(--bd);box-shadow:var(--sh)}
+#wi.ok{border-color:var(--das);animation:pop .3s}
+#wi.bad{border-color:var(--die);animation:shake .4s}
+#wi small{display:block;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;font-weight:400;color:var(--mut);margin-top:1px}
+.ph{color:var(--mut);font-weight:400;letter-spacing:1px}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.fl{position:absolute;font-family:Georgia,serif;font-weight:700;font-size:20px;pointer-events:none;animation:fl .9s ease-out forwards}
+@keyframes fl{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-46px)}}
+.btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.btns button{background:var(--card);border:1px solid var(--bd);border-bottom:4px solid var(--c);border-radius:14px;padding:13px 0 9px;font-family:Georgia,serif;font-size:25px;font-weight:700;color:var(--c);cursor:pointer;box-shadow:var(--sh);transition:transform .08s,opacity .25s,box-shadow .2s}
+.btns button:active,.btns button.press{transform:translateY(3px);border-bottom-width:1px}
+.btns button.hit{box-shadow:0 0 0 3px var(--c)}
+.btns button.miss{opacity:.4}
+kbd{display:block;margin:4px auto 0;width:max-content;font:11px system-ui,sans-serif;color:var(--mut);border:1px solid var(--bd);border-radius:5px;padding:0 6px}
+.b-der{--c:var(--der)}.b-die{--c:var(--die)}.b-das{--c:var(--das)}
+.stars{font-size:38px;letter-spacing:6px;text-align:center;color:var(--bd)}
+.stars span{display:inline-block}
+.stars .on{color:var(--sc);animation:pop .5s both}
+.big{font-family:Georgia,serif;font-size:40px;font-weight:700;color:var(--sc);text-align:center;margin:2px 0 10px}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--bd);font-size:15px}
+.lvup{background:var(--sc);color:var(--bg);font-weight:700;text-align:center;border-radius:10px;padding:7px;margin-top:10px;animation:pop .5s}
+.wl{margin:6px 0 0;padding:0;list-style:none}
+.wl li{padding:5px 0;font-size:15px;border-top:1px dashed var(--bd)}
+.wl b{font-family:Georgia,serif}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><h1>Artikel-Rennen</h1><p class="sub">Welcher Artikel passt? · 在名词落地前选对冠词</p></div>
+    <button class="snd" id="snd" title="Ton">♪</button>
+  </div>
+
+  <div id="s-start" class="card">
+    <div class="chips"><span class="chip" style="--c:var(--der)">der</span><span class="chip" style="--c:var(--die)">die</span><span class="chip" style="--c:var(--das)">das</span></div>
+    <p class="mut" style="margin:0">15 个名词依次落下,3 条命,越往后越快。连续答对有连击加分,答错的词会进入错题本。<br>键盘:<b>1 / ←</b> der · <b>2 / ↓</b> die · <b>3 / →</b> das</p>
+    <div id="prog" style="margin-top:16px"></div>
+    <button class="main" id="go">Los geht’s!</button>
+  </div>
+
+  <div id="s-game" class="hide">
+    <div class="hud"><div class="hearts" id="hs"></div><div class="score"><span id="cb"></span><b id="sc">0</b></div></div>
+    <div class="segs" id="segs"></div>
+    <div class="area" id="area"><div id="dz"></div><div id="w"><div id="wi" class="serif"></div></div></div>
+    <div class="btns">
+      <button class="b-der" data-a="der">der<kbd>1 · ←</kbd></button>
+      <button class="b-die" data-a="die">die<kbd>2 · ↓</kbd></button>
+      <button class="b-das" data-a="das">das<kbd>3 · →</kbd></button>
+    </div>
+  </div>
+
+  <div id="s-end" class="card hide">
+    <div class="mut" id="verdict" style="text-align:center"></div>
+    <div class="stars" id="stars"></div>
+    <div class="big" id="fs"></div>
+    <div class="row"><span>正确率</span><b id="acc"></b></div>
+    <div class="row"><span>本局经验值</span><b id="gx"></b></div>
+    <div style="padding-top:8px;font-size:14px" class="mut" id="tx"></div>
+    <div class="bar"><i id="xb"></i></div>
+    <div id="lvup"></div>
+    <div id="wrongbox"><p style="margin:16px 0 4px"><b>本局错词</b></p><ul class="wl" id="wl"></ul></div>
+    <button class="main" id="again">Nochmal!</button>
+  </div>
+</div>
+
+<script>
+var WORDS=[
+["der","Tisch","桌子"],["der","Hund","狗"],["der","Apfel","苹果"],["der","Bruder","兄弟"],["der","Mann","男人"],["der","Käse","奶酪"],
+["der","Kaffee","咖啡"],["der","Zug","火车"],["der","Garten","花园"],["der","Stuhl","椅子"],["der","Montag","星期一"],["der","Wein","葡萄酒"],
+["die","Katze","猫"],["die","Frau","女人"],["die","Tasche","包"],["die","Lampe","灯"],["die","Schule","学校"],["die","Straße","街道"],
+["die","Uhr","钟表"],["die","Milch","牛奶"],["die","Tür","门"],["die","Woche","周"],["die","Blume","花"],["die","Stadt","城市"],
+["das","Buch","书"],["das","Haus","房子"],["das","Kind","孩子"],["das","Auto","汽车"],["das","Brot","面包"],["das","Wasser","水"],
+["das","Fenster","窗户"],["das","Mädchen","女孩"],["das","Bier","啤酒"],["das","Jahr","年"],["das","Zimmer","房间"],["das","Handy","手机"],
+["der","Vater","父亲"],["der","Sohn","儿子"],["der","Tag","天"],["der","Fisch","鱼"],["der","Reis","米饭"],["der","Saft","果汁"],["der","Computer","电脑"],["der","Bus","公共汽车"],
+["die","Mutter","母亲"],["die","Tochter","女儿"],["die","Banane","香蕉"],["die","Zeitung","报纸"],["die","Küche","厨房"],["die","Nacht","夜晚"],["die","Familie","家庭"],["die","Tasse","杯子"],
+["das","Ei","鸡蛋"],["das","Fleisch","肉"],["das","Obst","水果"],["das","Bett","床"],["das","Geld","钱"],["das","Wetter","天气"],["das","Telefon","电话"],["das","Essen","食物"]
+];
+var KEY="dlmai_progress",SKEY="dlmai_snd",LEVELS=["Neuling","Entdecker","Könner","Profi","Meister"],ROUND=15;
+var $=function(s){return document.querySelector(s)};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(p){try{localStorage.setItem(KEY,JSON.stringify(p))}catch(e){}}
+function lvn(xp){return Math.floor(xp/100)}
+function lvl(xp){var n=lvn(xp);return "Lv."+(n+1)+" "+LEVELS[Math.min(n,4)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function show(id){["s-start","s-game","s-end"].forEach(function(s){$("#"+s).classList.toggle("hide",s!=="s-"+id)})}
+
+var snd=true,AC;try{snd=localStorage.getItem(SKEY)!=="0"}catch(e){}
+function paintSnd(){$("#snd").classList.toggle("off",!snd)}paintSnd();
+$("#snd").onclick=function(){snd=!snd;try{localStorage.setItem(SKEY,snd?"1":"0")}catch(e){}paintSnd()};
+function beep(f,d,t,delay){setTimeout(function(){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=t||"sine";o.frequency.value=f;g.gain.value=.06;g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}},delay||0)}
+
+var S,raf,w=$("#w"),wi=$("#wi"),area=$("#area"),dz=$("#dz");
+
+function showProg(){
+  var p=load(),xp=p.xp||0;
+  $("#prog").innerHTML=xp?'<div style="display:flex;justify-content:space-between;font-size:14px"><b>'+lvl(xp)+'</b><span class="mut">'+xp+' XP'+(p.best?' · 最高 '+p.best+' 分':'')+'</span></div><div class="bar"><i id="pb" style="width:'+(xp%100)+'%"></i></div><div class="mut">错题本:'+(p.mistakes||[]).length+' 个词</div>':'<span class="mut">第一次来?先玩一局,攒经验值升级。</span>';
+}
+showProg();
+
+var HEART='<svg class="hrt{L}" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+function hud(bump){
+  var h="";for(var i=0;i<3;i++)h+=HEART.replace("{L}",i<S.lives?"":" lost");
+  $("#hs").innerHTML=h;
+  var sc=$("#sc");sc.textContent=S.score;
+  if(bump){sc.classList.remove("bump");void sc.offsetWidth;sc.classList.add("bump")}
+  $("#cb").innerHTML=S.combo>1?'<span class="cmb">连击 ×'+S.combo+'</span>':"";
+}
+function start(){
+  S={q:shuffle(WORDS).slice(0,ROUND),idx:0,lives:3,score:0,combo:0,ok:0,wrong:[],cur:null,dur:7000,t0:0,locked:true};
+  $("#segs").innerHTML=new Array(ROUND+1).join("<i></i>");
+  show("game");next();
+}
+function next(){
+  if(S.idx>=ROUND||S.lives<=0)return end();
+  S.cur=S.q[S.idx];S.locked=false;hud();
+  document.querySelectorAll(".btns button").forEach(function(b){b.classList.remove("hit","miss")});
+  $("#segs").children[S.idx].className="now";
+  wi.className="serif";wi.innerHTML='<span class="ph">___</span> '+S.cur[1];
+  w.style.left=(28+Math.random()*44)+"%";
+  w.style.transform="translate(-50%,0)";dz.style.opacity=0;
+  S.dur=Math.max(3200,7000-S.idx*260);
+  S.t0=performance.now();raf=requestAnimationFrame(tick);
+}
+function tick(now){
+  if(S.locked)return;
+  var p=(now-S.t0)/S.dur;
+  if(p>=1)return answer(null);
+  w.style.transform="translate(-50%,"+(p*(area.clientHeight-w.offsetHeight-6))+"px)";
+  dz.style.opacity=Math.max(0,(p-.55)/.45)*.55;
+  raf=requestAnimationFrame(tick);
+}
+function float(txt,col){
+  var f=document.createElement("div");f.className="fl";f.textContent=txt;f.style.color=col;
+  f.style.left=(w.offsetLeft)+"px";f.style.top=(w.getBoundingClientRect().top-area.getBoundingClientRect().top-8)+"px";
+  area.appendChild(f);setTimeout(function(){f.remove()},900);
+}
+function answer(a){
+  if(S.locked)return;
+  S.locked=true;cancelAnimationFrame(raf);
+  var c=S.cur,right=(a===c[0]),gain=0;
+  wi.innerHTML='<span style="color:var(--'+c[0]+')">'+c[0]+'</span> '+c[1]+'<small>'+c[2]+'</small>';
+  wi.className="serif "+(right?"ok":"bad");
+  document.querySelectorAll(".btns button").forEach(function(b){
+    if(b.dataset.a===c[0])b.classList.add("hit");else if(b.dataset.a===a)b.classList.add("miss");
+  });
+  if(right){
+    S.combo++;S.ok++;gain=10+Math.min(S.combo,5)*2;S.score+=gain;
+    float("+"+gain,"var(--das)");beep(660,.12,"sine");beep(880,.16,"sine",90);
+  }else{
+    S.combo=0;S.lives--;S.wrong.push(c);
+    float(a===null?"太慢了":"✗","var(--die)");beep(170,.3,"triangle");
+  }
+  $("#segs").children[S.idx].className=right?"ok":"bad";
+  hud(right);S.idx++;
+  setTimeout(next,right?850:1600);
+}
+function count(el,to,ms){
+  var t0=performance.now();
+  (function f(n){var p=Math.min(1,(n-t0)/ms);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+" 分";if(p<1)requestAnimationFrame(f)})(t0);
+}
+function end(){
+  var xp=S.ok*5+(S.lives>0?10:0),p=load(),old=p.xp||0,rec=S.score>(p.best||0)&&S.score>0;
+  p.xp=old+xp;if(rec)p.best=S.score;
+  var m=p.mistakes||[];
+  S.wrong.forEach(function(c){if(!m.some(function(x){return x[1]===c[1]}))m.push(c)});
+  p.mistakes=m;save(p);
+  var acc=Math.round(S.ok/Math.max(1,S.idx)*100),n=acc>=90?3:acc>=70?2:acc>=40?1:0,st="";
+  for(var i=0;i<3;i++)st+='<span class="'+(i<n?"on":"")+'" style="animation-delay:'+(.25+i*.2)+'s">★</span>';
+  show("end");
+  $("#verdict").textContent=(S.lives>0?"Geschafft!":"Game over")+(rec?" · 新纪录!":"");
+  $("#stars").innerHTML=st;
+  count($("#fs"),S.score,800);
+  $("#acc").textContent=acc+"%";
+  $("#gx").textContent="+"+xp+" XP";
+  $("#tx").textContent=lvl(p.xp)+" · "+p.xp+" XP";
+  var up=lvn(p.xp)>lvn(old);
+  $("#xb").style.transition="none";$("#xb").style.width=(up?0:old%100)+"%";
+  setTimeout(function(){$("#xb").style.transition="";$("#xb").style.width=(p.xp%100)+"%"},60);
+  $("#lvup").innerHTML=up?'<div class="lvup">Level Up! → '+lvl(p.xp)+'</div>':"";
+  $("#wl").innerHTML=S.wrong.map(function(c){return '<li><b style="color:var(--'+c[0]+')">'+c[0]+'</b> <b>'+c[1]+'</b> <span class="mut">· '+c[2]+'</span></li>'}).join("");
+  $("#wrongbox").classList.toggle("hide",S.wrong.length===0);
+  if(n>=2)beep(523,.15,"sine",0),beep(659,.15,"sine",140),beep(784,.25,"sine",280);
+}
+$("#go").onclick=start;
+$("#again").onclick=function(){showProg();start()};
+document.querySelectorAll(".btns button").forEach(function(b){b.onclick=function(){answer(b.dataset.a)}});
+document.addEventListener("keydown",function(e){
+  if($("#s-game").classList.contains("hide"))return;
+  var m={"1":"der","ArrowLeft":"der","2":"die","ArrowDown":"die","3":"das","ArrowRight":"das"};
+  if(m[e.key]){
+    e.preventDefault();
+    var b=document.querySelector('.btns button[data-a="'+m[e.key]+'"]');
+    b.classList.add("press");setTimeout(function(){b.classList.remove("press")},110);
+    answer(m[e.key]);
+  }
+});
+</script>
+</body>
+</html>
